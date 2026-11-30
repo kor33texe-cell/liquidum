@@ -24,9 +24,10 @@ jobs:
       - name: Bump Gradle wrapper and Android Gradle Plugin
         run: |
           sed -i 's#gradle-[0-9.]*-\(all\|bin\)\.zip#gradle-9.3.1-\1.zip#' example/android/gradle/wrapper/gradle-wrapper.properties
-          sed -i 's/9\.0\.1/9.1.1/' example/android/settings.gradle
+          ls example/android
+          sed -i 's/9\.0\.1/9.1.1/' example/android/settings.gradle*
           grep distributionUrl example/android/gradle/wrapper/gradle-wrapper.properties
-          grep -n "com.android" example/android/settings.gradle
+          grep -n "com.android" example/android/settings.gradle*
 
       - name: Build playground APK
         working-directory: example
