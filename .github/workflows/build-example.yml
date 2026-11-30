@@ -21,6 +21,11 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Bump Gradle wrapper
+        run: |
+          sed -i 's#gradle-[0-9.]*-\(all\|bin\)\.zip#gradle-9.3.1-\1.zip#' example/android/gradle/wrapper/gradle-wrapper.properties
+          grep distributionUrl example/android/gradle/wrapper/gradle-wrapper.properties
+
       - name: Build playground APK
         working-directory: example
         run: |
